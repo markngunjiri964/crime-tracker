@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Env / secrets
+.env
+*.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log

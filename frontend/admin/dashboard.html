@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crime Tracker — Admin Portal</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+<body>
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="app-container" class="app-container">
+    <!-- Sidebar Overlay (mobile) -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>Crime Tracker</h2>
+        <span>Admin Portal</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="incidents">
+          <span class="nav-icon">📋</span> Incidents
+        </button>
+        <button class="nav-item" data-view="users">
+          <span class="nav-icon">👥</span> Users
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-icon">📈</span> Analytics
+        </button>
+        <button class="nav-item" data-view="logs">
+          <span class="nav-icon">📝</span> Logs
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📄</span> Reports
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="sidebar-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-name">Admin</div>
+            <div class="sidebar-user-role" id="sidebar-role">admin</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="hamburger" id="hamburger-btn">☰</button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <div class="topbar-actions">
+          <button class="notif-btn" id="notif-btn" title="Notifications">
+            🔔
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+
+        <!-- ===== DASHBOARD VIEW ===== -->
+        <section id="view-dashboard" class="view active">
+          <div class="stats-grid" id="stats-cards"></div>
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Incidents</h3>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Incident #</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-incidents-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Incidents Map</h3>
+              </div>
+              <div id="incident-map" style="height: 400px; width: 100%;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Category Breakdown</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container-sm">
+                <canvas id="dashboard-category-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== INCIDENTS VIEW ===== -->
+        <section id="view-incidents" class="view">
+          <div class="card">
+            <div class="card-body">
+              <div class="filter-bar" id="incidents-filter">
+                <div class="filter-group">
+                  <label>Status</label>
+                  <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="investigating">Investigating</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Category</label>
+                  <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="theft">Theft</option>
+                    <option value="assault">Assault</option>
+                    <option value="robbery">Robbery</option>
+                    <option value="vandalism">Vandalism</option>
+                    <option value="fraud">Fraud</option>
+                    <option value="drugs">Drugs</option>
+                    <option value="traffic">Traffic</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Priority</label>
+                  <select id="filter-priority">
+                    <option value="">All Priorities</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>From</label>
+                  <input type="date" id="filter-date-from">
+                </div>
+                <div class="filter-group">
+                  <label>To</label>
+                  <input type="date" id="filter-date-to">
+                </div>
+                <div class="filter-group">
+                  <label>Search</label>
+                  <input type="text" id="filter-search" placeholder="Incident #, location...">
+                </div>
+                <div class="filter-group" style="align-self: flex-end;">
+                  <button class="btn btn-primary" id="incidents-search-btn">🔍 Search</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Incident #</th>
+                      <th>Category</th>
+                      <th>Status</th>
+                      <th>Priority</th>
+                      <th>Date</th>
+                      <th>Location</th>
+                      <th>Reporter</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="incidents-body"></tbody>
+                </table>
+              </div>
+              <div id="incidents-pagination" class="pagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== USERS VIEW ===== -->
+        <section id="view-users" class="view">
+          <div class="card">
+            <div class="card-body">
+              <div class="view-header">
+                <h2>User Management</h2>
+                <button class="btn btn-primary" id="create-user-btn" style="display:none;">+ Create User</button>
+              </div>
+              <div class="filter-bar">
+                <div class="filter-group">
+                  <label>Search</label>
+                  <input type="text" id="users-search" placeholder="Name, email, phone...">
+                </div>
+                <div class="filter-group">
+                  <label>Role</label>
+                  <select id="users-role-filter">
+                    <option value="">All Roles</option>
+                    <option value="citizen">Citizen</option>
+                    <option value="police">Police</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div class="filter-group" style="align-self: flex-end;">
+                  <button class="btn btn-primary" id="users-search-btn">🔍 Search</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Joined</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-body"></tbody>
+                </table>
+              </div>
+              <div id="users-pagination" class="pagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Create User Modal (system admin only) -->
+        <div class="modal-overlay" id="create-user-modal" style="display:none;">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Create User</h3>
+              <button class="modal-close" onclick="closeModal('create-user-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+              <form id="create-user-form">
+                <div class="form-group">
+                  <label>ID Number / Staff No.</label>
+                  <input type="text" id="cu-id" required placeholder="e.g. PC00120 or 12345678">
+                </div>
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="cu-name" required placeholder="Full name">
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="cu-email" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="text" id="cu-phone" placeholder="+254...">
+                </div>
+                <div class="form-group">
+                  <label>Role</label>
+                  <select id="cu-role" required>
+                    <option value="police">Police</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div class="form-group" id="cu-admin-type-group">
+                  <label>Admin Type</label>
+                  <select id="cu-admin-type">
+                    <option value="system_admin">System Administrator</option>
+                    <option value="content_admin">Content Administrator</option>
+                    <option value="ops_admin">Operations Administrator</option>
+                  </select>
+                </div>
+                <div class="form-group" id="cu-station-group" style="display:none;">
+                  <label>Police Station</label>
+                  <input type="text" id="cu-station" placeholder="e.g. Buruburu Police Station">
+                </div>
+                <div class="form-group">
+                  <label>Password</label>
+                  <input type="password" id="cu-password" required placeholder="At least 8 characters">
+                </div>
+                <p class="login-error" id="create-user-error"></p>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline" onclick="closeModal('create-user-modal')">Cancel</button>
+              <button class="btn btn-primary" id="create-user-submit">Create</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ANALYTICS VIEW ===== -->
+        <section id="view-analytics" class="view">
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Incidents by Month</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="monthly-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Category Distribution</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="category-bar-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Status Distribution</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container-sm">
+                  <canvas id="status-pie-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== LOGS VIEW ===== -->
+        <section id="view-logs" class="view">
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>User</th>
+                      <th>Action</th>
+                      <th>Target</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logs-body"></tbody>
+                </table>
+              </div>
+              <div id="logs-pagination" class="pagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-reports" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h3>Reports</h3>
+              <div class="card-header-actions">
+                <button class="btn btn-sm btn-outline" id="reports-print-btn">🖨️ Print</button>
+                <button class="btn btn-sm btn-outline" id="reports-csv-btn">📥 Export CSV</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="report-menu" id="report-menu">
+                <button class="report-tab active" data-report="all">All Incidents</button>
+                <button class="report-tab" data-report="status">By Status</button>
+                <button class="report-tab" data-report="category">By Category</button>
+                <button class="report-tab" data-report="station">By Station</button>
+                <button class="report-tab" data-report="month">By Month</button>
+                <button class="report-tab" data-report="priority">By Priority</button>
+              </div>
+              <div id="reports-content">
+                <div class="loading-text">Loading reports...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Panel -->
+  <aside id="notif-panel" class="notif-panel">
+    <div class="notif-panel-header">
+      <h3>Notifications</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn btn-sm btn-outline" id="mark-all-read-btn">Mark All Read</button>
+        <button class="notif-panel-close" id="notif-panel-close">✕</button>
+      </div>
+    </div>
+    <div class="notif-panel-body" id="notif-panel-body">
+      <div class="notif-empty">
+        <div class="notif-empty-icon">🔔</div>
+        <p>No notifications yet</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Update Status</h3>
+        <button class="modal-close" id="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

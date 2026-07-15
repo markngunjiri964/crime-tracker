@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crime Reporting and Tracking Application — User Manual</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 25mm;
+    @top-center {
+      content: "Crime Reporting and Tracking Application — User Manual";
+      font-size: 8pt;
+      color: #666;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8pt;
+      color: #666;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-center { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  @page cover-toc {
+    @top-center { content: none; }
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #222;
+    counter-reset: h2-counter;
+  }
+
+  /* ====== COVER PAGE ====== */
+  .cover-page {
+    page: cover-page;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 297mm;
+    width: 210mm;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+    text-align: center;
+  }
+
+  @page cover-page {
+    margin: 0;
+    @top-center { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  .cover-page .shield {
+    font-size: 48pt;
+    margin-bottom: 30px;
+    color: #1a3a5c;
+  }
+
+  .cover-page h1 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 26pt;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin: 0 20mm 8mm 20mm;
+    line-height: 1.2;
+  }
+
+  .cover-page .subtitle {
+    font-size: 16pt;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .cover-page .divider {
+    width: 120px;
+    height: 3px;
+    background: #1a3a5c;
+    margin: 20px auto;
+  }
+
+  .cover-page .author {
+    font-size: 13pt;
+    color: #333;
+    margin-top: 20px;
+  }
+
+  .cover-page .institution {
+    font-size: 12pt;
+    color: #555;
+    margin-top: 6px;
+  }
+
+  .cover-page .date {
+    font-size: 12pt;
+    color: #666;
+    margin-top: 20px;
+  }
+
+  .cover-page .disclaimer {
+    font-size: 8.5pt;
+    color: #888;
+    margin-top: 50px;
+    max-width: 140mm;
+    font-style: italic;
+  }
+
+  /* ====== TABLE OF CONTENTS ====== */
+  .toc-page {
+    page: toc-page;
+    page-break-after: always;
+  }
+
+  @page toc-page {
+    @top-center { content: none; }
+  }
+
+  .toc-page h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 18pt;
+    color: #1a3a5c;
+    margin-bottom: 20px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #1a3a5c;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc-list li {
+    margin-bottom: 3px;
+  }
+
+  .toc-list a {
+    text-decoration: none;
+    color: #222;
+    display: block;
+    position: relative;
+  }
+
+  .toc-list .toc-section {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 11pt;
+    margin-top: 8px;
+  }
+
+  .toc-list .toc-sub {
+    padding-left: 20px;
+    font-size: 10.5pt;
+  }
+
+  .toc-list .toc-subsub {
+    padding-left: 38px;
+    font-size: 10pt;
+    color: #444;
+  }
+
+  .toc-list a::after {
+    content: leader(".") target-counter(attr(href), page);
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  /* ====== SECTION STYLING ====== */
+  .section {
+    page-break-before: always;
+  }
+
+  .section h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17pt;
+    color: #1a3a5c;
+    margin-top: 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #1a3a5c;
+    counter-increment: h2-counter;
+  }
+
+  .section h2::before {
+    content: counter(h2-counter) ". ";
+  }
+
+  .section h3 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13pt;
+    color: #2a5a8c;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+
+  .section h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5pt;
+    color: #3a6a9c;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  .section p {
+    margin: 6px 0;
+    text-align: justify;
+  }
+
+  .section ul, .section ol {
+    margin: 4px 0 8px 0;
+    padding-left: 22px;
+  }
+
+  .section li {
+    margin-bottom: 2px;
+  }
+
+  /* ====== TABLES ====== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 9.5pt;
+  }
+
+  table caption {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 10pt;
+    margin-bottom: 4px;
+    text-align: left;
+    color: #1a3a5c;
+  }
+
+  thead th {
+    background: #1a3a5c;
+    color: white;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt;
+    font-weight: 600;
+    padding: 5px 6px;
+    text-align: left;
+    border: 1px solid #1a3a5c;
+  }
+
+  tbody td {
+    padding: 4px 6px;
+    border: 1px solid #bbb;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f4f4f4;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: white;
+  }
+
+  /* ====== CODE / TERMINAL ====== */
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    background: #f6f6f6;
+    border: 1px solid #ccc;
+    border-left: 4px solid #1a3a5c;
+    padding: 8px 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 6px 0;
+    line-height: 1.4;
+  }
+
+  .terminal {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-left: 4px solid #4ec9b0;
+  }
+
+  /* ====== NOTES / CALLOUTS ====== */
+  .note {
+    border: 1px solid #2a5a8c;
+    border-left: 4px solid #2a5a8c;
+    padding: 8px 12px;
+    margin: 10px 0;
+    background: #f0f5fb;
+    font-size: 10pt;
+  }
+
+  .note strong {
+    color: #1a3a5c;
+  }
+
+  .warning {
+    border: 1px solid #b8860b;
+    border-left: 4px solid #b8860b;
+    padding: 8px 12px;
+    margin: 10px 0;
+    background: #fffbe6;
+    font-size: 10pt;
+  }
+
+  .warning strong {
+    color: #8b6914;
+  }
+
+  .tip {
+    border: 1px solid #2e7d32;
+    border-left: 4px solid #2e7d32;
+    padding: 8px 12px;
+    margin: 10px 0;
+    background: #e8f5e9;
+    font-size: 10pt;
+  }
+
+  /* ====== STATUS BADGES ====== */
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 3px;
+  }
+
+  .badge-pending { border-color: #f57c00; color: #e65100; }
+  .badge-investigating { border-color: #1565c0; color: #0d47a1; }
+  .badge-assigned { border-color: #6a1b9a; color: #4a148c; }
+  .badge-resolved { border-color: #2e7d32; color: #1b5e20; }
+  .badge-closed { border-color: #424242; color: #212121; }
+
+  /* ====== ENDPOINT TABLE ====== */
+  .method {
+    display: inline-block;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: white;
+  }
+
+  .method-get { background: #2e7d32; }
+  .method-post { background: #1565c0; }
+  .method-put { background: #e65100; }
+  .method-delete { background: #b71c1c; }
+
+  /* ====== FIGURES ====== */
+  .figure {
+    text-align: center;
+    margin: 12px 0;
+  }
+
+  .figure .placeholder {
+    display: inline-block;
+    width: 120mm;
+    height: 60mm;
+    border: 2px dashed #bbb;
+    background: #fafafa;
+    line-height: 60mm;
+    color: #999;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10pt;
+  }
+
+  .figure figcaption {
+    font-size: 9.5pt;
+    color: #555;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* ====== PRINT LINKS ====== */
+  a {
+    color: #1a3a5c;
+    text-decoration: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #555;
+  }
+
+  /* ====== PAGE BREAK HELPERS ====== */
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Avoid breaking inside table rows or important blocks */
+  tr, .note, .warning, .tip, pre {
+    page-break-inside: avoid;
+  }
+
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  /* ====== BACK COVER ====== */
+  .back-cover {
+    page: back-cover;
+    page-break-before: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 257mm;
+    text-align: center;
+  }
+
+  @page back-cover {
+    @top-center { content: none; }
+    @bottom-center { content: none; margin-bottom: 40mm; }
+  }
+
+  .back-cover h3 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14pt;
+    color: #1a3a5c;
+  }
+
+  .back-cover p {
+    font-size: 10pt;
+    color: #555;
+    max-width: 140mm;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE                                                   -->
+<!-- ============================================================ -->
+<div class="cover-page">
+  <div class="shield">&#9678;</div>
+  <h1>Crime Reporting and Tracking Application</h1>
+  <div class="subtitle">A Case of Nairobi County</div>
+  <div class="divider"></div>
+  <div class="author">Muiru Delon Wanjira<br>CIT-221-041/2022</div>
+  <div class="institution">Multimedia University of Kenya</div>
+  <div class="date">February 2026</div>
+  <div class="disclaimer">
+    This user manual documents the Crime Reporting and Tracking Application developed
+    as an academic project for the Bachelor of Science in Information Technology.
+    Pilot areas: Buruburu, Umoja, and Dandora estates, Nairobi County, Kenya.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TABLE OF CONTENTS                                            -->
+<!-- ============================================================ -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><a href="#s1">1. System Overview</a></li>
+    <li class="toc-section"><a href="#s2">2. Getting Started</a></li>
+    <li class="toc-sub"><a href="#s2.1">2.1 Prerequisites</a></li>
+    <li class="toc-sub"><a href="#s2.2">2.2 Installation on Windows</a></li>
+    <li class="toc-sub"><a href="#s2.3">2.3 Installation on Linux (Ubuntu/Debian)</a></li>
+    <li class="toc-sub"><a href="#s2.4">2.4 Environment Configuration</a></li>
+    <li class="toc-section"><a href="#s3">3. Test Accounts</a></li>
+    <li class="toc-section"><a href="#s4">4. Citizen Web App — Complete Feature Guide</a></li>
+    <li class="toc-sub"><a href="#s4.1">4.1 Registration</a></li>
+    <li class="toc-sub"><a href="#s4.2">4.2 Login</a></li>
+    <li class="toc-sub"><a href="#s4.3">4.3 Reporting a Crime</a></li>
+    <li class="toc-sub"><a href="#s4.4">4.4 Viewing My Reports</a></li>
+    <li class="toc-sub"><a href="#s4.5">4.5 Tracking a Case</a></li>
+    <li class="toc-sub"><a href="#s4.6">4.6 Managing Profile</a></li>
+    <li class="toc-sub"><a href="#s4.7">4.7 Notifications</a></li>
+    <li class="toc-sub"><a href="#s4.8">4.8 Offline Mode</a></li>
+    <li class="toc-sub"><a href="#s4.9">4.9 Reports</a></li>
+    <li class="toc-section"><a href="#s5">5. Admin/Police Web Portal — Complete Feature Guide</a></li>
+    <li class="toc-sub"><a href="#s5.1">5.1 Login</a></li>
+    <li class="toc-sub"><a href="#s5.2">5.2 Dashboard</a></li>
+    <li class="toc-sub"><a href="#s5.3">5.3 Incidents Management</a></li>
+    <li class="toc-sub"><a href="#s5.4">5.4 User Management (Admin only)</a></li>
+    <li class="toc-sub"><a href="#s5.5">5.5 Analytics (Charts)</a></li>
+    <li class="toc-sub"><a href="#s5.6">5.6 Audit Logs (Admin only)</a></li>
+    <li class="toc-sub"><a href="#s5.7">5.7 Notifications</a></li>
+    <li class="toc-sub"><a href="#s5.8">5.8 Reports</a></li>
+    <li class="toc-section"><a href="#s6">6. API Reference</a></li>
+    <li class="toc-section"><a href="#s7">7. Security Features</a></li>
+    <li class="toc-section"><a href="#s8">8. Troubleshooting</a></li>
+    <li class="toc-section"><a href="#s9">9. Seed Data Summary</a></li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: SYSTEM OVERVIEW                                   -->
+<!-- ============================================================ -->
+<div id="s1" class="section">
+  <h2>System Overview</h2>
+
+  <p>
+    The Crime Reporting and Tracking Application is a web-based platform designed to
+    digitise and streamline the reporting, tracking, and management of crime incidents
+    within Nairobi County, Kenya. The system replaces traditional paper-based reporting
+    with a modern, transparent, and accessible digital workflow connecting citizens,
+    police officers, and administrators.
+  </p>
+
+  <p>
+    The application is deployed as a pilot covering three Nairobi estates:
+    <strong>Buruburu</strong>, <strong>Umoja</strong>, and <strong>Dandora</strong>.
+    The pilot aims to demonstrate the system's effectiveness before potential
+    county-wide and national rollout.
+  </p>
+
+  <h3>User Roles</h3>
+  <p>The system defines three roles. <strong>Police</strong> and <strong>Admin</strong> both sign in through the
+  Admin Portal (port 8081); <strong>Citizen</strong> uses the Citizen Portal (port 8080). Visiting either port
+  root (<code>http://localhost:8080/</code> or <code>http://localhost:8081/</code>) shows a landing page with a
+  button to the other portal, so neither is ever hidden.</p>
+  <p>Within the <strong>Admin</strong> role there are three sub-types with different permissions:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Role</th>
+        <th>Sub-type</th>
+        <th>Access Level</th>
+        <th>Key Responsibilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Citizen</strong></td>
+        <td>—</td>
+        <td>Citizen Portal (port 8080)</td>
+        <td>Register, report incidents, upload evidence, track cases, manage profile</td>
+      </tr>
+      <tr>
+        <td><strong>Police Officer</strong></td>
+        <td>—</td>
+        <td>Admin Portal (port 8081)</td>
+        <td>View incidents, update case status, manage evidence, access analytics &amp; reports. <em>No</em> User Management or Audit Logs.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>Administrator</strong></td>
+        <td>System Administrator</td>
+        <td>Admin Portal (full)</td>
+        <td>Everything below, <strong>plus the ability to create users</strong> (police officers and other admins) and change any user's role or status.</td>
+      </tr>
+      <tr>
+        <td>Content Administrator</td>
+        <td>Admin Portal</td>
+        <td>Read-only User Management &amp; Audit Logs; full incident/analytics/reports access. Cannot create or modify users.</td>
+      </tr>
+      <tr>
+        <td>Operations Administrator</td>
+        <td>Admin Portal</td>
+        <td>Read-only User Management &amp; Audit Logs; full incident/analytics/reports access. Cannot create or modify users.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note"><strong>Rule:</strong> Only the <em>System Administrator</em> can create users. Other admins see the
+  User Management and Audit Logs views but in read-only mode.</p>
+
+  <h3>Key Features</h3>
+  <ul>
+    <li><strong>Digital crime reporting</strong> with structured categories and incident numbers</li>
+    <li><strong>Real-time case tracking</strong> with status timeline and evidence upload</li>
+    <li><strong>GPS-based location capture</strong> for precise incident mapping</li>
+    <li><strong>Offline mode</strong> — reports queued in browser storage, auto-synced on reconnection</li>
+    <li><strong>Anonymous reporting</strong> option for sensitive cases</li>
+    <li><strong>Role-based dashboards</strong> with interactive maps and analytics charts</li>
+    <li><strong>Notification system</strong> with real-time updates on case progress</li>
+    <li><strong>Audit logging</strong> for all administrative actions</li>
+    <li><strong>JWT-based authentication</strong> with Argon2id/Bcrypt password hashing</li>
+    <li><strong>Responsive design</strong> for desktop and mobile browsers</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: GETTING STARTED                                   -->
+<!-- ============================================================ -->
+<div id="s2" class="section">
+  <h2>Getting Started</h2>
+
+  <!-- 2.1 Prerequisites -->
+  <h3 id="s2.1">2.1 Prerequisites</h3>
+
+  <h4>Windows</h4>
+  <ul>
+    <li>PHP 8.2 or higher (<a href="https://windows.php.net">windows.php.net</a>)</li>
+    <li>MySQL 8.0 or higher (<a href="https://dev.mysql.com">dev.mysql.com</a>)</li>
+    <li>Composer (optional, for dependency management)</li>
+  </ul>
+
+  <h4>Linux (Ubuntu / Debian)</h4>
+  <ul>
+    <li>PHP 8.2 or higher</li>
+    <li>MySQL 8.0 or higher</li>
+    <li>PHP extensions: <code>pdo_mysql</code>, <code>mbstring</code>, <code>json</code>, <code>fileinfo</code>, <code>curl</code></li>
+  </ul>
+
+  <!-- 2.2 Windows Installation -->
+  <h3 id="s2.2">2.2 Installation on Windows</h3>
+  <p>Follow these steps to set up the application on a Windows environment:</p>
+  <ol>
+    <li><strong>Install PHP 8.2+</strong> — Download the latest PHP 8.2.x zip from <code>windows.php.net</code>. Extract to <code>C:\php</code>. Add <code>C:\php</code> to the system PATH environment variable.</li>
+    <li><strong>Install MySQL 8.0+</strong> — Download MySQL Installer from <code>dev.mysql.com</code>. Run the installer and select "MySQL Server 8.0" and "MySQL Shell". Set a root password when prompted.</li>
+    <li><strong>Open Command Prompt</strong> and navigate to the project directory:
+      <pre>cd C:\projects\crime-tracker</pre>
+    </li>
+    <li><strong>Import the database schema</strong>:
+      <pre>mysql -u root -p &lt; database\schema.sql</pre>
+      Enter the root password when prompted.
+    </li>
+    <li><strong>Import seed data</strong> (optional, but recommended for testing):
+      <pre>mysql -u root -p crime_tracker &lt; database\seed_data.sql</pre>
+    </li>
+    <li><strong>Start the PHP built-in development server</strong>:
+      <pre>cd backend && php -S localhost:8000 -t public</pre>
+      The API server now runs at <code>http://localhost:8000</code>.
+    </li>
+    <li><strong>Serve the Citizen frontend</strong> — Open a second terminal:
+      <pre>cd frontend\citizen && python -m http.server 8080</pre>
+      The citizen web app is now at <code>http://localhost:8080</code>.
+    </li>
+    <li><strong>Serve the Admin portal</strong> — Open a third terminal:
+      <pre>cd frontend\admin && python -m http.server 8081</pre>
+      The admin portal is now at <code>http://localhost:8081</code>.
+    </li>
+  </ol>
+
+  <div class="tip">
+    <strong>Tip:</strong> If Windows blocks Python, use any static file server such as
+    <code>npx serve frontend/citizen</code> or <code>php -S localhost:8080 -t frontend/citizen</code>
+    instead.
+  </div>
+
+  <!-- 2.3 Linux Installation -->
+  <h3 id="s2.3">2.3 Installation on Linux (Ubuntu / Debian)</h3>
+  <p>Follow these steps for a standard Ubuntu or Debian installation:</p>
+  <ol>
+    <li><strong>Update packages and install dependencies:</strong>
+      <pre class="terminal">sudo apt update
+sudo apt install php8.2 php8.2-mysql php8.2-mbstring php8.2-json php8.2-curl php8.2-fileinfo mysql-server -y</pre>
+    </li>
+    <li><strong>Start MySQL:</strong>
+      <pre class="terminal">sudo systemctl start mysql</pre>
+    </li>
+    <li><strong>Create the database:</strong>
+      <pre class="terminal">sudo mysql -u root -e "CREATE DATABASE crime_tracker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"</pre>
+    </li>
+    <li><strong>Import the schema:</strong>
+      <pre class="terminal">sudo mysql -u root crime_tracker &lt; /path/to/crime-tracker/database/schema.sql</pre>
+    </li>
+    <li><strong>Import seed data:</strong>
+      <pre class="terminal">sudo mysql -u root crime_tracker &lt; /path/to/crime-tracker/database/seed_data.sql</pre>
+    </li>
+    <li><strong>Start the API server:</strong>
+      <pre class="terminal">cd /path/to/crime-tracker/backend && php -S 0.0.0.0:8000 -t public</pre>
+    </li>
+    <li><strong>Serve the Citizen frontend:</strong>
+      <pre class="terminal">cd /path/to/crime-tracker/frontend/citizen && python3 -m http.server 8080</pre>
+    </li>
+    <li><strong>Serve the Admin portal:</strong>
+      <pre class="terminal">cd /path/to/crime-tracker/frontend/admin && python3 -m http.server 8081</pre>
+    </li>
+  </ol>
+
+  <div class="note">
+    <strong>Note:</strong> For production deployment on Linux, configure Apache or Nginx
+    as a reverse proxy, enable HTTPS via Let's Encrypt, and use a process manager such as
+    Supervisor for long-running PHP processes.
+  </div>
+
+  <!-- 2.4 Environment Configuration -->
+  <h3 id="s2.4">2.4 Environment Configuration</h3>
+  <p>The application reads configuration values from several sources:</p>
+  <ol>
+    <li>Copy <code>.env.example</code> to <code>.env</code> in the <code>backend/</code> directory:
+      <pre>cp backend/.env.example backend/.env</pre>
+    </li>
+    <li>Edit the <code>backend/.env</code> file and set the following key values:</li>
+  </ol>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Description</th>
+        <th>Example Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DB_HOST</code></td><td>Database server host</td><td><code>127.0.0.1</code></td></tr>
+      <tr><td><code>DB_PORT</code></td><td>Database server port</td><td><code>3306</code></td></tr>
+      <tr><td><code>DB_NAME</code></td><td>Database name</td><td><code>crime_tracker</code></td></tr>
+      <tr><td><code>DB_USER</code></td><td>Database user</td><td><code>root</code></td></tr>
+      <tr><td><code>DB_PASS</code></td><td>Database password</td><td><code>your_mysql_password</code></td></tr>
+      <tr><td><code>JWT_SECRET</code></td><td>Secret key for JWT tokens (generate a random string)</td><td><code>a1b2c3d4e5f6...</code></td></tr>
+      <tr><td><code>JWT_EXPIRY</code></td><td>Token expiry in seconds</td><td><code>3600</code></td></tr>
+      <tr><td><code>APP_ENV</code></td><td>Application environment</td><td><code>development</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="warning">
+    <strong>Warning:</strong> Never commit <code>.env</code> files containing real secrets
+    to version control. Use <code>.env.example</code> as a template and keep production
+    credentials out of the repository.
+  </div>
+
+  <p>Alternatively, if the application uses a configuration file at <code>backend/config/app.php</code>,
+  edit the <code>database</code> and <code>jwt</code> arrays directly.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: TEST ACCOUNTS                                     -->
+<!-- ============================================================ -->
+<div id="s3" class="section">
+  <h2>Test Accounts</h2>
+
+  <p>
+    The seed data (<code>database/seed_data.sql</code>) provides the following pre-registered
+    accounts for testing all three user roles. All passwords are set to
+    <code>password123</code> for convenience during development and testing.
+  </p>
+
+  <h3>3.1 Administrator Accounts</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID Number</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>admin001</td><td>ICT Director</td><td>admin@nairobi.go.ke</td><td>password123</td><td>Full system access</td></tr>
+      <tr><td>admin002</td><td>Deputy Director</td><td>deputy.admin@nairobi.go.ke</td><td>password123</td><td>Full system access</td></tr>
+      <tr><td>admin003</td><td>System Admin</td><td>sysadmin@nairobi.go.ke</td><td>password123</td><td>Full system access</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Police Officer Accounts</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID Number</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Station</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>PC00101</td><td>Inspector James Ouma</td><td>james.ouma@nps.go.ke</td><td>password123</td><td>Buruburu Station</td></tr>
+      <tr><td>PC00102</td><td>Sergeant Grace Wanjiru</td><td>grace.wanjiru@nps.go.ke</td><td>password123</td><td>Dandora Station</td></tr>
+      <tr><td>PC00103</td><td>Constable Peter Otieno</td><td>peter.otieno@nps.go.ke</td><td>password123</td><td>Umoja Post</td></tr>
+      <tr><td>PC00104</td><td>Inspector Alice Mwangi</td><td>alice.mwangi@nps.go.ke</td><td>password123</td><td>Kariobangi Station</td></tr>
+      <tr><td>PC00105</td><td>Sergeant Joseph Kimani</td><td>joseph.kimani@nps.go.ke</td><td>password123</td><td>Kasarani Station</td></tr>
+      <tr><td>PC00106</td><td>Constable Faith Achieng</td><td>faith.achieng@nps.go.ke</td><td>password123</td><td>Mathare Station</td></tr>
+      <tr><td>PC00107</td><td>Inspector Samuel Njoroge</td><td>samuel.njoroge@nps.go.ke</td><td>password123</td><td>Central Station</td></tr>
+      <tr><td>PC00108</td><td>Sergeant Agnes Wambui</td><td>agnes.wambui@nps.go.ke</td><td>password123</td><td>Eastleigh Station</td></tr>
+      <tr><td>PC00109</td><td>Constable Daniel Onyango</td><td>daniel.onyango@nps.go.ke</td><td>password123</td><td>Kilimani Station</td></tr>
+      <tr><td>PC00110</td><td>Inspector Sarah Nyambura</td><td>sarah.nyambura@nps.go.ke</td><td>password123</td><td>Westlands Station</td></tr>
+      <tr><td>PC00111</td><td>Sergeant Charles Kamau</td><td>charles.kamau@nps.go.ke</td><td>password123</td><td>Buruburu Station</td></tr>
+      <tr><td>PC00112</td><td>Constable Elizabeth Juma</td><td>elizabeth.juma@nps.go.ke</td><td>password123</td><td>Dandora Station</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Citizen Accounts (10 Primary + 40 Additional)</h3>
+  <p>
+    The seed data includes <strong>50 citizen accounts</strong>. Below are the
+    <strong>10 primary accounts</strong> with pre-assigned emails. All accounts use
+    the password <code>password123</code>. An additional <strong>40 auto-generated
+    citizens</strong> (CIT00011–CIT00050) are also available in the seed data.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID Number</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>34882305</td><td>John Kamau Mwangi</td><td>johnkamau1@gmail.com</td><td>password123</td></tr>
+      <tr><td>29174658</td><td>Mary Wanjiku Njenga</td><td>marywanjiku2@gmail.com</td><td>password123</td></tr>
+      <tr><td>40382917</td><td>Peter Ochieng Odhiambo</td><td>peterochieng3@gmail.com</td><td>password123</td></tr>
+      <tr><td>37291045</td><td>Sarah Akinyi Otieno</td><td>sarahakinyi4@gmail.com</td><td>password123</td></tr>
+      <tr><td>25840173</td><td>David Njoroge Kariuki</td><td>davidnjoroge5@gmail.com</td><td>password123</td></tr>
+      <tr><td>31927486</td><td>Grace Muthoni Wambui</td><td>gracemuthoni6@gmail.com</td><td>password123</td></tr>
+      <tr><td>42638190</td><td>Samuel Chege Maina</td><td>samuelchege7@gmail.com</td><td>password123</td></tr>
+      <tr><td>28391045</td><td>Esther Nyambura Kimani</td><td>esternyambura8@gmail.com</td><td>password123</td></tr>
+      <tr><td>35716284</td><td>Daniel Mutua Muema</td><td>danielmutua9@gmail.com</td><td>password123</td></tr>
+      <tr><td>41829305</td><td>Agnes Wairimu Njoroge</td><td>agneswairimu10@gmail.com</td><td>password123</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> Additional citizen accounts (CIT00011–CIT00050) with
+    auto-generated emails may be created through the registration form on the Citizen
+    Web App at <code>http://localhost:8080</code>. Refer to the
+    <code>database/seed_data.sql</code> file for the complete list.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: CITIZEN WEB APP                                   -->
+<!-- ============================================================ -->
+<div id="s4" class="section">
+  <h2>Citizen Web App — Complete Feature Guide</h2>
+
+  <p>
+    The Citizen Web App is a browser-based interface available at
+    <code>http://localhost:8080</code>. It allows citizens to register, report crimes,
+    track cases, upload evidence, and manage their profile.
+  </p>
+
+  <!-- 4.1 Registration -->
+  <h3 id="s4.1">4.1 Registration</h3>
+  <p>Citizens register through the Citizen Web App at <code>http://localhost:8080</code> using the registration form:</p>
+  <ol>
+    <li>Open a web browser and navigate to <code>http://localhost:8080</code>.</li>
+    <li>Click the <strong>"Register"</strong> tab on the login/registration page.</li>
+    <li>Fill in the following fields:
+      <ul>
+        <li><strong>ID Number</strong> — 8-digit national ID number (e.g., <code>12345678</code>)</li>
+        <li><strong>Full Name</strong> — Your legal name (e.g., <code>Jane Wanjiku</code>)</li>
+        <li><strong>Email</strong> — A valid email address</li>
+        <li><strong>Phone</strong> — (Optional) Kenyan phone number starting with 0 (e.g., <code>0712345678</code>)</li>
+        <li><strong>Password</strong> — Minimum 8 characters</li>
+      </ul>
+    </li>
+    <li>Click the <strong>"Register"</strong> button.</li>
+    <li>Upon successful registration, you are automatically logged in and redirected to the citizen dashboard.</li>
+  </ol>
+
+  <div class="warning">
+    <strong>Important:</strong> ID numbers must be unique. If registration fails with
+    "ID number already exists," verify you are not using an ID that is already in the
+    seed data. Use the "Login" tab instead.
+  </div>
+
+  <!-- 4.2 Login -->
+  <h3 id="s4.2">4.2 Login</h3>
+  <p>Login depends on your role:</p>
+
+  <h4>Citizen Login</h4>
+  <ol>
+    <li>Navigate to <code>http://localhost:8080</code>.</li>
+    <li>Enter your <strong>Email</strong> and <strong>Password</strong>.</li>
+    <li>Select <strong>"Citizen"</strong> from the role dropdown.</li>
+    <li>Click <strong>"Login"</strong>.</li>
+    <li>The system redirects you to the citizen dashboard.</li>
+  </ol>
+
+  <h4>Police / Admin Login</h4>
+  <ol>
+    <li>Navigate to <code>http://localhost:8081</code> (or click "Admin / Police Portal" from the citizen landing page).</li>
+    <li>Enter your <strong>Email</strong> and <strong>Password</strong>.</li>
+    <li>Select <strong>"Police"</strong> or <strong>"Admin"</strong> from the role dropdown.</li>
+    <li>Click <strong>"Login"</strong>.</li>
+    <li>The dashboard adapts to your role: police see Incidents, Analytics and Reports only;
+        admins additionally see User Management and Audit Logs; the <em>System Administrator</em>
+        sees a <strong>"+ Create User"</strong> button in User Management.</li>
+  </ol>
+
+  <!-- 4.3 Reporting a Crime -->
+  <h3 id="s4.3">4.3 Reporting a Crime</h3>
+  <p>To file a new crime report:</p>
+  <ol>
+    <li>Log in to the Citizen Web App (<code>http://localhost:8080</code>).</li>
+    <li>Click the <strong>"Report Crime"</strong> tab in the navigation bar.</li>
+    <li>Complete the report form:
+      <ul>
+        <li><strong>Category</strong> — Select from 12 options:
+          <ul>
+            <li>Theft</li>
+            <li>Assault</li>
+            <li>Burglary</li>
+            <li>Robbery</li>
+            <li>Vandalism</li>
+            <li>Fraud</li>
+            <li>Drug Offence</li>
+            <li>Domestic Violence</li>
+            <li>Traffic Offence</li>
+            <li>Missing Person</li>
+            <li>Homicide</li>
+            <li>Other</li>
+          </ul>
+        </li>
+        <li><strong>Description</strong> — Provide a detailed account of the incident
+          (minimum 10 characters). Include what happened, where, when, and any people
+          involved.</li>
+        <li><strong>Date &amp; Time</strong> — Set the date and time the incident occurred.</li>
+        <li><strong>Location</strong> — Click <strong>"Use My GPS"</strong> to automatically
+          capture your current location, or type the location name manually. A mini-map
+          displays your pin location.</li>
+        <li><strong>Priority</strong> — Select one: Low, Medium, High, or Critical.</li>
+        <li><strong>Report Anonymously</strong> — Toggle this switch if you wish to submit
+          the report without revealing your identity.</li>
+      </ul>
+    </li>
+    <li>Click <strong>"Submit Report"</strong>.</li>
+    <li>After submission, you receive a confirmation page displaying the
+      <strong>incident number</strong> (e.g., <code>CRM-2026-0001</code>). Save this
+      number for future case tracking.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Note:</strong> The incident number follows the format
+    <code>CRM-YYYY-NNNN</code>, where YYYY is the year and NNNN is a sequential number
+    starting from 0001 each year.
+  </div>
+
+  <!-- 4.4 Viewing My Reports -->
+  <h3 id="s4.4">4.4 Viewing My Reports</h3>
+  <p>To review all incidents you have submitted:</p>
+  <ol>
+    <li>Click the <strong>"My Reports"</strong> tab.</li>
+    <li>A list of all your reports is displayed, each showing:
+      <ul>
+        <li>Incident number</li>
+        <li>Category</li>
+        <li>Date reported</li>
+        <li>Current status with a colour-coded badge:
+          <span class="badge badge-pending">Pending</span>,
+          <span class="badge badge-investigating">Investigating</span>,
+          <span class="badge badge-assigned">Assigned</span>,
+          <span class="badge badge-resolved">Resolved</span>,
+          <span class="badge badge-closed">Closed</span>
+        </li>
+      </ul>
+    </li>
+    <li>Click any report row to view full details, including description, status timeline,
+      assigned officer, and evidence.</li>
+  </ol>
+
+  <!-- 4.5 Tracking a Case -->
+  <h3 id="s4.5">4.5 Tracking a Case</h3>
+  <p>To track any case (including ones reported by others):</p>
+  <ol>
+    <li>Click the <strong>"Track Case"</strong> tab.</li>
+    <li>Enter the incident number in the format <code>CRM-YYYY-XXXX</code>.</li>
+    <li>Click <strong>"Track"</strong>.</li>
+    <li>The system displays:
+      <ul>
+        <li>Full incident details (category, description, date, location, priority)</li>
+        <li>Status timeline showing each status change with timestamp and officer remarks</li>
+        <li>Evidence list with uploaded files (photos, videos, PDFs)</li>
+      </ul>
+    </li>
+    <li>To upload additional evidence, click <strong>"Upload Evidence"</strong> and select
+      a file (max 10 MB). Supported types: JPEG, PNG, MP4, PDF.</li>
+  </ol>
+
+  <!-- 4.6 Managing Profile -->
+  <h3 id="s4.6">4.6 Managing Profile</h3>
+  <p>To view or update your profile:</p>
+  <ol>
+    <li>Click the <strong>"Profile"</strong> tab.</li>
+    <li>View your account information:
+      <ul>
+        <li>ID Number (read-only)</li>
+        <li>Full Name</li>
+        <li>Email</li>
+        <li>Phone</li>
+        <li>Role (Citizen)</li>
+        <li>Member since (date of registration)</li>
+      </ul>
+    </li>
+    <li>Edit the editable fields (Name, Email, Phone).</li>
+    <li>Click <strong>"Save Changes"</strong> to update your profile.</li>
+  </ol>
+
+  <!-- 4.7 Notifications -->
+  <h3 id="s4.7">4.7 Notifications</h3>
+  <p>The notification system keeps you informed about case updates:</p>
+  <ul>
+    <li>A <strong>bell icon</strong> in the navigation bar displays the count of unread
+      notifications.</li>
+    <li>Click the bell icon to open the notification panel.</li>
+    <li>Each notification shows: title, message, timestamp, and a "Mark as Read" button.</li>
+    <li>Click <strong>"Mark All as Read"</strong> to clear all unread notifications.</li>
+    <li>Notifications are generated when:
+      <ul>
+        <li>A case status is updated</li>
+        <li>New evidence is added to your case</li>
+        <li>Your case is assigned to an officer</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- 4.8 Offline Mode -->
+  <h3 id="s4.8">4.8 Offline Mode</h3>
+  <p>
+    The Citizen Web App supports offline operation through browser storage (Service Workers
+    and IndexedDB):
+  </p>
+  <ul>
+    <li>When the browser detects no internet connection, a <strong>red banner</strong>
+      appears at the top of the page indicating offline mode.</li>
+    <li>Reports submitted while offline are <strong>queued in browser storage</strong>
+      rather than sent to the server.</li>
+    <li>Queued reports display a <strong>"Pending Sync"</strong> badge in the My Reports list.</li>
+    <li>When the internet connection is restored, the system automatically syncs all queued
+      reports to the server.</li>
+    <li>Upon successful sync, the "Pending Sync" badge is removed and the report appears
+      with its assigned incident number.</li>
+  </ul>
+
+  <div class="tip">
+    <strong>Tip:</strong> You can view pending offline reports even when disconnected.
+    They remain in the browser until the connection is restored and synced.
+  </div>
+
+  <!-- 4.9 Reports -->
+  <h3 id="s4.9">4.9 Reports</h3>
+  <p>The Reports tab provides a structured view of all your submitted incidents:</p>
+  <ul>
+    <li><strong>CSV-like table</strong> — Displays all incidents in a table with the
+      following columns:
+      <ul>
+        <li><strong>#</strong> — Row number</li>
+        <li><strong>Incident No.</strong> — Unique incident identifier (e.g., CRM-2026-0001)</li>
+        <li><strong>Category</strong> — Crime category (Theft, Assault, etc.)</li>
+        <li><strong>Date</strong> — Date the incident was reported</li>
+        <li><strong>Location</strong> — Where the incident occurred</li>
+        <li><strong>Status</strong> — Current status with colour-coded badge</li>
+        <li><strong>Priority</strong> — Low, Medium, High, or Critical</li>
+      </ul>
+    </li>
+    <li><strong>Print</strong> — Click the Print button to open a printer-friendly view
+      of the table.</li>
+    <li><strong>Export CSV</strong> — Click the Export CSV button to download the table
+      as a spreadsheet file (<code>.csv</code>) for use in Excel, Google Sheets, or other
+      data analysis tools.</li>
+  </ul>
+  <p>
+    Use the table to review, sort, and export your incident history. Click any row to
+    view full incident details.
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: ADMIN / POLICE WEB PORTAL                         -->
+<!-- ============================================================ -->
+<div id="s5" class="section">
+  <h2>Admin/Police Web Portal — Complete Feature Guide</h2>
+
+  <p>
+    The Admin/Police Web Portal is available at <code>http://localhost:8081</code>.
+    It provides police officers and administrators with dashboards, incident management,
+    user management (admin only), analytics charts, and audit logs.
+  </p>
+
+  <p>
+    <strong>Important:</strong> The role selection at login determines which features
+    are available. Police officers cannot access User Management or Audit Logs.
+    Citizens cannot access this portal at all.
+  </p>
+
+  <!-- 5.1 Login -->
+  <h3 id="s5.1">5.1 Login</h3>
+  <p>Police officers and administrators log in through the Admin Portal:</p>
+  <ol>
+    <li>Navigate to <code>http://localhost:8081</code>.</li>
+    <li>Enter your <strong>Email</strong> and <strong>Password</strong>.</li>
+    <li>Select <strong>"Police"</strong> or <strong>"Admin"</strong> from the role
+      dropdown.</li>
+    <li>Click <strong>"Login"</strong>.</li>
+    <li>If credentials are valid and the role matches your account, you are redirected
+      to the dashboard.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Note:</strong> Use the test accounts from <a href="#s3">Section 3</a>.
+    For example, log in as <code>admin@nairobi.go.ke</code> with role "Admin" for
+    full access, or <code>james.ouma@nps.go.ke</code> with role "Police" for officer-level
+    access.
+  </div>
+
+  <!-- 5.2 Dashboard -->
+  <h3 id="s5.2">5.2 Dashboard</h3>
+  <p>Upon login, the dashboard provides an overview of the system:</p>
+  <ul>
+    <li><strong>Stats Cards</strong> — Six cards showing:
+      <ul>
+        <li>Total Incidents</li>
+        <li>Pending</li>
+        <li>Investigating</li>
+        <li>Assigned</li>
+        <li>Resolved</li>
+        <li>Total Users</li>
+      </ul>
+    </li>
+    <li><strong>Recent Incidents Table</strong> — The 10 most recently reported incidents
+      with quick status indicators.</li>
+    <li><strong>Interactive Map</strong> — A full map (Leaflet-based) showing all incident
+      locations with colour-coded markers:
+      <ul>
+        <li>Red = Critical / High priority</li>
+        <li>Orange = Medium priority</li>
+        <li>Yellow = Low priority</li>
+      </ul>
+      Click any marker to view a popup with incident number, category, and status.
+    </li>
+    <li><strong>Category Distribution Chart</strong> — A donut chart showing the breakdown
+      of incidents by category.</li>
+  </ul>
+
+  <!-- 5.3 Incidents Management -->
+  <h3 id="s5.3">5.3 Incidents Management</h3>
+  <p>The Incidents Management page is the core operational interface:</p>
+  <ul>
+    <li><strong>Filters</strong> — Narrow down incidents using:
+      <ul>
+        <li>Status (Pending, Investigating, Assigned, Resolved, Closed)</li>
+        <li>Category (all 12 crime categories)</li>
+        <li>Priority (Low, Medium, High, Critical)</li>
+        <li>Date Range (start date to end date)</li>
+        <li>Search text (matches incident number, description, reporter name)</li>
+      </ul>
+    </li>
+    <li><strong>Incidents Table</strong> — Displays all matching incidents with columns:
+      Incident #, Category, Priority, Status, Reporter, Date, Location.</li>
+    <li><strong>Click a row</strong> to expand and view:
+      <ul>
+        <li>Full incident description</li>
+        <li>Status history (timeline of all status changes with timestamps and officer names)</li>
+        <li>Evidence files (thumbnails for images, file type icons for PDFs/videos)</li>
+        <li>Reporter information (name, email, phone; hidden if anonymous)</li>
+      </ul>
+    </li>
+    <li><strong>Update Status</strong> — Click the button to change incident status:
+      <ul>
+        <li>Select new status from allowed transitions:
+          <ul>
+            <li><strong>Pending</strong> &rarr; <strong>Investigating</strong></li>
+            <li><strong>Investigating</strong> &rarr; <strong>Assigned</strong></li>
+            <li><strong>Assigned</strong> &rarr; <strong>Resolved</strong></li>
+            <li><strong>Resolved</strong> &rarr; <strong>Closed</strong></li>
+          </ul>
+        </li>
+        <li>Add remarks or notes about the update.</li>
+        <li>Optionally assign or reassign the case to an officer.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="warning">
+    <strong>Note:</strong> Only administrators can assign cases to officers at a different
+    station. Police officers can only manage cases within their own station's jurisdiction.
+  </div>
+
+  <!-- 5.4 User Management -->
+  <h3 id="s5.4">5.4 User Management (Admin only)</h3>
+  <p>This section is visible only to users logged in as <strong>Admin</strong>:</p>
+  <ul>
+    <li><strong>Search</strong> — Find users by name, email, or ID number.</li>
+    <li><strong>Filter by Role</strong> — Show all, or filter by Citizen, Police, or Admin.</li>
+    <li><strong>User Table</strong> — Displays: ID Number, Name, Email, Role, Status
+      (Active/Banned), Registration Date.</li>
+    <li><strong>Actions per row:</strong>
+      <ul>
+        <li><strong>Toggle Active/Banned</strong> — Immediately lock or unlock a user account.
+          Banned users cannot log in.</li>
+        <li><strong>Change Role</strong> — Promote or demote users between Citizen, Police,
+          and Admin roles. Use with caution.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="warning">
+    <strong>Warning:</strong> Changing a user's role has immediate effect.
+    Do not demote the only system administrator. The system prevents demoting your
+    own account to avoid lockout.
+  </div>
+
+  <!-- 5.5 Analytics -->
+  <h3 id="s5.5">5.5 Analytics (Charts)</h3>
+  <p>The Analytics page provides visual data insights:</p>
+  <ul>
+    <li><strong>Incidents by Month</strong> — A line chart showing the number of incidents
+      reported per month over the selected year. Useful for identifying trends and seasonal
+      patterns.</li>
+    <li><strong>Category Distribution</strong> — A bar chart showing counts per crime
+      category. Helps identify the most common types of crime.</li>
+    <li><strong>Status Distribution</strong> — A pie chart showing the proportion of
+      incidents in each status. Useful for assessing workload and closure rates.</li>
+  </ul>
+
+  <p>Charts are rendered using Chart.js and update dynamically when filters change.</p>
+
+  <!-- 5.6 Audit Logs -->
+  <h3 id="s5.6">5.6 Audit Logs (Admin only)</h3>
+  <p>Available only to administrators (read-only for non-system admins):</p>
+  <ul>
+    <li><strong>Audit Trail</strong> — A chronological log of all administrative actions,
+      including:
+      <ul>
+        <li>Status changes on incidents (with previous &rarr; updated values and remarks)</li>
+        <li>User account creation, ban/unban, and role changes</li>
+        <li>Evidence reviews</li>
+      </ul>
+    </li>
+    <li>Each entry shows: <strong>Timestamp</strong>, <strong>Admin User</strong>,
+      <strong>Action</strong>, <strong>Target</strong> (affected user or incident number), and
+      <strong>Details</strong> rendered as readable key/value pairs (e.g.
+      <em>Previous: pending &rarr; Updated to: investigating</em>, <em>Remarks: case under investigation</em>)
+      rather than raw JSON.</li>
+    <li>The log is paginated.</li>
+  </ul>
+
+  <!-- 5.7 Notifications -->
+  <h3 id="s5.7">5.7 Notifications</h3>
+  <p>The notification system for police and admin users:</p>
+  <ul>
+    <li>A <strong>bell icon</strong> in the top navigation shows the count of unread
+      notifications.</li>
+    <li>Click to open a <strong>slide-in panel</strong> listing recent notifications.</li>
+    <li>Notifications include: new incidents reported in your station, cases assigned to you,
+      status updates on your assigned cases.</li>
+    <li>Click <strong>"Mark as Read"</strong> on individual notifications or
+      <strong>"Mark All as Read"</strong> to clear all.</li>
+  </ul>
+
+  <!-- 5.8 Reports -->
+  <h3 id="s5.8">5.8 Reports</h3>
+  <p>The Reports view provides multiple report types, selectable from the tab bar at the top:</p>
+  <ul>
+    <li><strong>All Incidents</strong> — A full CSV-like table of every incident with columns:
+      <strong>#</strong>, <strong>Incident No.</strong>, <strong>Category</strong>,
+      <strong>Date</strong>, <strong>Location</strong>, <strong>Status</strong>,
+      <strong>Priority</strong>, <strong>Reporter</strong>, <strong>Station</strong>.</li>
+    <li><strong>By Status</strong> — Incidents grouped by current status (pending, investigating,
+      assigned, resolved, closed), each group with a count and its own detailed table.</li>
+    <li><strong>By Category</strong> — Incidents grouped by crime category (Theft, Assault,
+      Burglary, etc.).</li>
+    <li><strong>By Station</strong> — Incidents grouped by the assigned police station.</li>
+    <li><strong>By Month</strong> — Incidents grouped by the month of the incident.</li>
+    <li><strong>By Priority</strong> — Incidents grouped by priority level.</li>
+  </ul>
+  <p>Each summary report shows count cards at the top, followed by per-group tables. Every report
+     type supports:</p>
+  <ul>
+    <li><strong>Print</strong> — Opens a printer-friendly view (the tab bar is hidden in print).</li>
+    <li><strong>Export CSV</strong> — Downloads the currently selected report as a
+      <code>.csv</code> file named after the report type (e.g.
+      <code>crime_tracker_by_status_report_2026-07-15.csv</code>).</li>
+  </ul>
+  <p>
+    Administrators and police officers see all incidents across all stations. The same report
+    structure is mirrored in the Citizen Portal's <strong>Reports</strong> tab, which shows only
+    the signed-in citizen's own incidents.
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: API REFERENCE                                     -->
+<!-- ============================================================ -->
+<div id="s6" class="section">
+  <h2>API Reference</h2>
+
+  <p>
+    The backend exposes a RESTful JSON API at <code>http://localhost:8000/api/</code>.
+    All endpoints (except login and register) require a valid JWT token in the
+    <code>Authorization: Bearer &lt;token&gt;</code> header.
+  </p>
+
+  <h3>6.1 Authentication</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method method-post">POST</span></td>
+        <td><code>/api/auth/login</code></td>
+        <td>No</td>
+        <td>Authenticate user and return JWT token. Body: <code>{ email, password, role }</code></td>
+      </tr>
+      <tr>
+        <td><span class="method method-post">POST</span></td>
+        <td><code>/api/auth/register</code></td>
+        <td>No</td>
+        <td>Register a new citizen account. Body: <code>{ id_number, name, email, phone, password }</code></td>
+      </tr>
+      <tr>
+        <td><span class="method method-post">POST</span></td>
+        <td><code>/api/auth/refresh</code></td>
+        <td>Yes</td>
+        <td>Refresh an expiring JWT token. Returns a new token.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Incidents</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/incidents</code></td>
+        <td>Yes</td>
+        <td>List incidents. Supports query params: <code>status</code>, <code>category</code>, <code>priority</code>, <code>search</code>, <code>date_from</code>, <code>date_to</code>, <code>page</code>, <code>limit</code>. Citizens see only their own; police/admin see assigned/district.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-post">POST</span></td>
+        <td><code>/api/incidents</code></td>
+        <td>Yes</td>
+        <td>Create a new incident report. Body: <code>{ category, description, date_time, latitude, longitude, location_name, priority, anonymous }</code></td>
+      </tr>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/incidents/:id</code></td>
+        <td>Yes</td>
+        <td>Get full details of a specific incident, including status history and evidence.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-post">POST</span></td>
+        <td><code>/api/incidents/:id/evidence</code></td>
+        <td>Yes</td>
+        <td>Upload evidence for an incident. Multipart form with <code>file</code> field (max 10 MB).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.3 Admin / Police</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/admin/dashboard</code></td>
+        <td>Yes*</td>
+        <td>Get dashboard stats and recent incidents.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/admin/incidents</code></td>
+        <td>Yes*</td>
+        <td>List all incidents with filters (same params as citizen incidents endpoint).</td>
+      </tr>
+      <tr>
+        <td><span class="method method-put">PUT</span></td>
+        <td><code>/api/admin/incidents/:id/status</code></td>
+        <td>Yes*</td>
+        <td>Update incident status. Body: <code>{ status, remarks, assigned_to }</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/admin/users</code></td>
+        <td>Yes**</td>
+        <td>List all users. Supports <code>search</code>, <code>role</code>, <code>page</code>, <code>limit</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-put">PUT</span></td>
+        <td><code>/api/admin/users/:id</code></td>
+        <td>Yes**</td>
+        <td>Update user: <code>{ active, role }</code>. Admin only.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/admin/analytics</code></td>
+        <td>Yes*</td>
+        <td>Get analytics data (monthly counts, category distribution, status distribution).</td>
+      </tr>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/admin/logs</code></td>
+        <td>Yes**</td>
+        <td>Get audit log entries. Supports <code>page</code> and <code>limit</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>Auth key:</strong><br>
+    <code>Yes*</code> = Police or Admin role required.<br>
+    <code>Yes**</code> = Admin role only.
+  </p>
+
+  <h3>6.4 Notifications</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/notifications</code></td>
+        <td>Yes</td>
+        <td>Get current user's notifications.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-put">PUT</span></td>
+        <td><code>/api/notifications/:id/read</code></td>
+        <td>Yes</td>
+        <td>Mark a single notification as read.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-put">PUT</span></td>
+        <td><code>/api/notifications/read-all</code></td>
+        <td>Yes</td>
+        <td>Mark all notifications as read for the current user.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.5 Profile</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method method-get">GET</span></td>
+        <td><code>/api/user/profile</code></td>
+        <td>Yes</td>
+        <td>Get the authenticated user's profile details.</td>
+      </tr>
+      <tr>
+        <td><span class="method method-put">PUT</span></td>
+        <td><code>/api/user/profile</code></td>
+        <td>Yes</td>
+        <td>Update profile fields. Body: <code>{ name, email, phone }</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: SECURITY FEATURES                                 -->
+<!-- ============================================================ -->
+<div id="s7" class="section">
+  <h2>Security Features</h2>
+
+  <p>
+    The Crime Reporting and Tracking Application incorporates multiple layers of security
+    to protect sensitive citizen data and maintain system integrity:
+  </p>
+
+  <h3>7.1 JWT Token Authentication</h3>
+  <p>
+    All API requests (except login and registration) require a JSON Web Token (JWT) in the
+    <code>Authorization</code> header. Tokens are signed with a server-side secret and
+    expire after a configurable duration (default: 1 hour). Expired tokens trigger a
+    401 Unauthorized response. Clients can obtain a fresh token via the
+    <code>/api/auth/refresh</code> endpoint.
+  </p>
+
+  <h3>7.2 Role-Based Access Control (RBAC)</h3>
+  <p>
+    Every authenticated request is checked against the user's assigned role. The system
+    enforces three permission tiers:
+  </p>
+  <ul>
+    <li><strong>Citizen</strong> — Can create incidents, view own incidents, upload evidence
+      to own incidents, update own profile.</li>
+    <li><strong>Police</strong> — Can view incidents within their station/district, update
+      status, view dashboard and analytics.</li>
+    <li><strong>Admin</strong> — Full access, including user management, audit logs, and
+      cross-station incident assignment.</li>
+  </ul>
+  <p>Unauthorised access attempts return a 403 Forbidden response.</p>
+
+  <h3>7.3 Password Hashing</h3>
+  <p>
+    Passwords are hashed using <strong>Argon2id</strong> (preferred) or
+    <strong>Bcrypt</strong> depending on the PHP version and available extensions.
+    Argon2id is the current OWASP-recommended hashing algorithm, providing resistance
+    against GPU-based brute-force attacks.
+  </p>
+
+  <h3>7.4 SQL Injection Prevention</h3>
+  <p>
+    All database queries use <strong>prepared statements</strong> with parameterised
+    queries via PDO. User-supplied values are never concatenated directly into SQL strings.
+    This prevents SQL injection attacks.
+  </p>
+
+  <h3>7.5 Rate Limiting</h3>
+  <p>
+    The API implements rate limiting on authentication endpoints to mitigate brute-force
+    attacks:
+  </p>
+  <ul>
+    <li>Login: maximum 5 attempts per IP per minute</li>
+    <li>Registration: maximum 3 attempts per IP per hour</li>
+    <li>General API: maximum 60 requests per minute per user</li>
+  </ul>
+  <p>Exceeded limits return a 429 Too Many Requests response.</p>
+
+  <h3>7.6 File Upload Validation</h3>
+  <p>
+    Evidence uploads are validated at multiple levels:
+  </p>
+  <ul>
+    <li><strong>Type whitelist:</strong> Only JPEG, PNG, MP4, and PDF files are accepted.</li>
+    <li><strong>Size limit:</strong> Maximum 10 MB per file.</li>
+    <li><strong>MIME type verification:</strong> The server checks the actual MIME type of the
+      uploaded file, not just the file extension.</li>
+    <li>Files are stored outside the web root to prevent direct access.</li>
+  </ul>
+
+  <h3>7.7 Input Validation and Sanitisation</h3>
+  <p>
+    All user input is validated on both the client side (HTML5 form validation) and server
+    side. Server-side validation includes:
+  </p>
+  <ul>
+    <li>String length limits and character whitelists</li>
+    <li>Email format verification</li>
+    <li>Phone number pattern matching</li>
+    <li>ID number format (8-digit) confirmation</li>
+    <li>HTML entity encoding to prevent XSS</li>
+  </ul>
+
+  <h3>7.8 CORS Configuration</h3>
+  <p>
+    Cross-Origin Resource Sharing is configured to accept requests only from the known
+    frontend origins (<code>http://localhost:8080</code>,
+    <code>http://localhost:8081</code>). In production, these are replaced with the actual
+    deployment domain.
+  </p>
+
+  <h3>7.9 HTTPS (Production)</h3>
+  <p>
+    In production environments, the application must be served over HTTPS using a valid SSL/TLS
+    certificate (e.g., from Let's Encrypt). This encrypts all traffic between the browser and
+    server, protecting JWT tokens and personal data from interception.
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: TROUBLESHOOTING                                   -->
+<!-- ============================================================ -->
+<div id="s8" class="section">
+  <h2>Troubleshooting</h2>
+
+  <p>
+    This section addresses common issues encountered during setup and daily use of the
+    Crime Reporting and Tracking Application.
+  </p>
+
+  <h3>Issue: Cannot connect to database</h3>
+  <p><strong>Symptoms:</strong> The application displays "Database connection failed" or
+  a blank white page.</p>
+  <p><strong>Solutions:</strong></p>
+  <ol>
+    <li>Verify MySQL is running:
+      <ul>
+        <li>Windows: Check Services panel for "MySQL80" or "MySQL" service. Start it if stopped.</li>
+        <li>Linux: Run <code>sudo systemctl status mysql</code>. If inactive, run
+          <code>sudo systemctl start mysql</code>.</li>
+      </ul>
+    </li>
+    <li>Check your database credentials in <code>backend/.env</code> or
+      <code>backend/config/app.php</code>. Ensure <code>DB_HOST</code>, <code>DB_PORT</code>,
+      <code>DB_USER</code>, and <code>DB_PASS</code> are correct.</li>
+    <li>Verify the database exists: <code>mysql -u root -p -e "SHOW DATABASES;"</code>.
+      Look for <code>crime_tracker</code>.</li>
+    <li>Test the connection from PHP by running <code>php -r "new PDO('mysql:host=127.0.0.1;dbname=crime_tracker', 'root', 'password');"</code>.
+      If this fails, check the PHP PDO MySQL extension is installed.</li>
+  </ol>
+
+  <h3>Issue: JWT token expired</h3>
+  <p><strong>Symptoms:</strong> API requests return 401 Unauthorized. The frontend may show
+  "Session expired" or redirect to the login page.</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Log out and log in again to obtain a fresh token.</li>
+    <li>If the token expiry is too short, increase <code>JWT_EXPIRY</code> in your
+      <code>.env</code> file (value in seconds; 3600 = 1 hour, 28800 = 8 hours).</li>
+    <li>Ensure the system clock is synchronised (JWT validation checks the
+      <code>iat</code> and <code>exp</code> claims against server time).</li>
+  </ul>
+
+  <h3>Issue: Role mismatch error</h3>
+  <p><strong>Symptoms:</strong> Login fails with "Role mismatch" or "Invalid credentials".</p>
+  <p><strong>Solution:</strong> You selected the wrong role in the login dropdown.
+  Citizens must select <strong>"Citizen"</strong>. Police officers must select
+  <strong>"Police"</strong>. Administrators must select <strong>"Admin"</strong>.
+  The role dropdown at login determines which dashboard loads, and the server validates
+  the selected role matches the account's assigned role.</p>
+
+  <h3>Issue: Upload failed</h3>
+  <p><strong>Symptoms:</strong> File upload returns an error or progress bar stalls.</p>
+  <p><strong>Solutions:</strong></p>
+  <ol>
+    <li>Check file type: Only JPEG, PNG, MP4, and PDF are accepted.</li>
+    <li>Check file size: Maximum 10 MB. If you need a larger limit, modify the
+      <code>upload_max_filesize</code> and <code>post_max_size</code> directives in
+      <code>php.ini</code>.</li>
+    <li>Ensure the <code>uploads/</code> directory exists and is writable by the web server.</li>
+    <li>Check PHP error logs for file upload errors (common codes: UPLOAD_ERR_INI_SIZE = 1,
+      UPLOAD_ERR_FORM_SIZE = 2, UPLOAD_ERR_PARTIAL = 3).</li>
+  </ol>
+
+  <h3>Issue: Map not loading</h3>
+  <p><strong>Symptoms:</strong> The interactive map shows a blank area or "Map tiles failed to load".</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Check your internet connection. The map uses Leaflet with OpenStreetMap tile servers
+      loaded from CDN.</li>
+    <li>If behind a corporate firewall, ensure <code>*.tile.openstreetmap.org</code> is
+      whitelisted.</li>
+    <li>Check the browser console for Content Security Policy (CSP) errors. You may need to
+      add <code>https://*.tile.openstreetmap.org</code> to the <code>img-src</code> directive.</li>
+    <li>For offline deployments, configure a local tile server and update the Leaflet tile
+      URL in the frontend code.</li>
+  </ul>
+
+  <h3>Issue: PHP built-in server not starting</h3>
+  <p><strong>Symptoms:</strong> <code>php -S localhost:8000</code> returns "Address already in use"
+  or "Could not bind to address".</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Port 8000 may be in use. Try a different port: <code>php -S localhost:8001 -t public</code>.</li>
+    <li>Find and kill the process using the port:
+      <ul>
+        <li>Linux: <code>sudo lsof -i :8000</code> then <code>kill -9 &lt;PID&gt;</code>.</li>
+        <li>Windows: <code>netstat -ano | findstr :8000</code> then
+          <code>taskkill /PID &lt;PID&gt; /F</code>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Issue: "Pending Sync" badge never clears</h3>
+  <p><strong>Symptoms:</strong> An offline-submitted report remains in "Pending Sync" state even after internet is restored.</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Clear the browser's service worker cache and reload the page.</li>
+    <li>Check that the API server (<code>localhost:8000</code>) is running and reachable.</li>
+    <li>Open browser Developer Tools &rarr; Application &rarr; Service Workers. Unregister
+      the service worker and reload.</li>
+  </ul>
+
+  <h3>Issue: Blank white page</h3>
+  <p><strong>Symptoms:</strong> The page loads but shows only white.</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Open the browser Developer Tools (F12) and check the Console tab for JavaScript errors.</li>
+    <li>Check the Network tab to ensure API requests are reaching the server.</li>
+    <li>Enable PHP error display by setting <code>display_errors = On</code> in
+      <code>php.ini</code> temporarily (disable in production).</li>
+    <li>Check the PHP error log: <code>/var/log/php_errors.log</code> (Linux) or the
+      PHP error log path configured in <code>php.ini</code> (Windows).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 9: SEED DATA SUMMARY                                 -->
+<!-- ============================================================ -->
+<div id="s9" class="section">
+  <h2>Seed Data Summary</h2>
+
+  <p>
+    The seed data file (<code>database/seed_data.sql</code>) populates the database with
+    realistic test data across 15 Nairobi estates. The citizen accounts consist of
+    <strong>10 primary accounts</strong> with specific emails
+    (e.g., <code>johnkamau1@gmail.com</code> through <code>agneswairimu10@gmail.com</code>)
+    and <strong>40 additional auto-generated citizen accounts</strong> (CIT00011–CIT00050).
+    The following table summarises all records included:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Entity</th>
+        <th>Count</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Users</strong></td>
+        <td>65</td>
+        <td>3 Administrators, 12 Police Officers, 10 Primary Citizens + 40 Additional</td>
+      </tr>
+      <tr>
+        <td><strong>Crime Incidents</strong></td>
+        <td>350</td>
+        <td>Distributed across all 12 categories and 15 estates</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Files</strong></td>
+        <td>450</td>
+        <td>Photos, videos, and PDF documents attached to incidents</td>
+      </tr>
+      <tr>
+        <td><strong>Status History Records</strong></td>
+        <td>~1,000</td>
+        <td>Timeline entries tracking each incident's status transitions</td>
+      </tr>
+      <tr>
+        <td><strong>Notifications</strong></td>
+        <td>200</td>
+        <td>Generated for status updates, evidence uploads, and case assignments</td>
+      </tr>
+      <tr>
+        <td><strong>Admin Log Entries</strong></td>
+        <td>80</td>
+        <td>Audit trail of administrative actions (status changes, user management)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>9.1 Estates Covered</h3>
+  <p>
+    Incidents and user addresses are distributed across the following Nairobi estates:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Estate</th>
+        <th>Approx. Incidents</th>
+        <th>Police Station</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Buruburu</td><td>35</td><td>Buruburu Station</td></tr>
+      <tr><td>Umoja</td><td>30</td><td>Umoja Post</td></tr>
+      <tr><td>Dandora</td><td>30</td><td>Dandora Station</td></tr>
+      <tr><td>Kariobangi</td><td>25</td><td>Kariobangi Station</td></tr>
+      <tr><td>Donholm</td><td>20</td><td>Buruburu Station</td></tr>
+      <tr><td>Kahawa</td><td>20</td><td>Kasarani Station</td></tr>
+      <tr><td>Roysambu</td><td>25</td><td>Kasarani Station</td></tr>
+      <tr><td>Kasarani</td><td>25</td><td>Kasarani Station</td></tr>
+      <tr><td>Mathare</td><td>25</td><td>Mathare Station</td></tr>
+      <tr><td>Huruma</td><td>20</td><td>Mathare Station</td></tr>
+      <tr><td>Kawangware</td><td>20</td><td>Kilimani Station</td></tr>
+      <tr><td>Langata</td><td>20</td><td>Kilimani Station</td></tr>
+      <tr><td>Westlands</td><td>20</td><td>Westlands Station</td></tr>
+      <tr><td>CBD</td><td>15</td><td>Central Station</td></tr>
+      <tr><td>Eastleigh</td><td>20</td><td>Eastleigh Station</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 Crime Category Distribution</h3>
+  <p>
+    The 350 seed incidents span all 12 categories. The distribution reflects realistic
+    crime patterns in Nairobi:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Percentage</th>
+        <th>Approx. Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Theft</td><td>22%</td><td>77</td></tr>
+      <tr><td>Burglary</td><td>15%</td><td>53</td></tr>
+      <tr><td>Assault</td><td>12%</td><td>42</td></tr>
+      <tr><td>Robbery</td><td>11%</td><td>38</td></tr>
+      <tr><td>Fraud</td><td>9%</td><td>32</td></tr>
+      <tr><td>Domestic Violence</td><td>8%</td><td>28</td></tr>
+      <tr><td>Traffic Offence</td><td>6%</td><td>21</td></tr>
+      <tr><td>Vandalism</td><td>5%</td><td>18</td></tr>
+      <tr><td>Drug Offence</td><td>4%</td><td>14</td></tr>
+      <tr><td>Missing Person</td><td>3%</td><td>11</td></tr>
+      <tr><td>Homicide</td><td>3%</td><td>10</td></tr>
+      <tr><td>Other</td><td>2%</td><td>6</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The seed data provides a realistic simulation of the system in operation, enabling
+    comprehensive testing of all features across all user roles before live deployment.
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BACK COVER                                                    -->
+<!-- ============================================================ -->
+<div class="back-cover">
+  <h3>Crime Reporting and Tracking Application</h3>
+  <div class="divider" style="width:80px;height:2px;background:#1a3a5c;margin:12px auto;"></div>
+  <p>
+    <em>A Case of Nairobi County</em>
+  </p>
+  <p>
+    Muiru Delon Wanjira &bull; CIT-221-041/2022<br>
+    Multimedia University of Kenya &bull; February 2026
+  </p>
+  <p style="font-size:9pt;color:#888;margin-top:30px;">
+    This user manual was prepared as part of an academic project submission.
+    Pilot areas: Buruburu, Umoja, and Dandora estates, Nairobi County.
+  </p>
+</div>
+
+</body>
+</html>

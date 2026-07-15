@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Crime Tracker — Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <link rel="stylesheet" href="css/citizen.css">
+</head>
+<body class="page-home">
+  <!-- Offline Banner -->
+  <div class="offline-banner" id="offlineBanner">
+    <span class="dot"></span>
+    <span>You are offline. Reports will be queued.</span>
+  </div>
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-logo">
+      Crime Tracker
+      <small>Nairobi County</small>
+    </div>
+    <div class="home-header-right">
+      <button class="notif-bell" id="notifBell" aria-label="Notifications">
+        &#128276;
+        <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <div class="user-menu">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-dropdown">
+          <span class="user-name" id="userName">User</span>
+          <hr style="border-color:var(--navy-lighter);margin:4px 0">
+          <button id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Body: Sidebar + Content -->
+  <div class="home-body">
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" id="tabNav">
+      <button class="tab-btn active" data-tab="report">
+        <span class="tab-icon">&#128196;</span>
+        <span>Report Crime</span>
+      </button>
+      <button class="tab-btn" data-tab="mylist">
+        <span class="tab-icon">&#128203;</span>
+        <span>My Reports</span>
+      </button>
+      <button class="tab-btn" data-tab="track">
+        <span class="tab-icon">&#128270;</span>
+        <span>Track Case</span>
+      </button>
+      <button class="tab-btn" data-tab="profile">
+        <span class="tab-icon">&#128100;</span>
+        <span>Profile</span>
+      </button>
+      <button class="tab-btn" data-tab="reports">
+        <span class="tab-icon">&#128196;</span>
+        <span>Reports</span>
+      </button>
+    </nav>
+
+    <!-- ===================== TAB: REPORT CRIME ===================== -->
+    <section class="tab-content active" id="tab-report">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">Report a Crime</h2>
+
+      <form id="reportForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reportCategory">Category</label>
+          <select class="form-select" id="reportCategory" name="category" required>
+            <option value="">Select category</option>
+            <option value="theft">Theft</option>
+            <option value="assault">Assault</option>
+            <option value="burglary">Burglary</option>
+            <option value="robbery">Robbery</option>
+            <option value="vandalism">Vandalism</option>
+            <option value="fraud">Fraud</option>
+            <option value="drug_offence">Drug Offence</option>
+            <option value="domestic_violence">Domestic Violence</option>
+            <option value="traffic_offence">Traffic Offence</option>
+            <option value="missing_person">Missing Person</option>
+            <option value="homicide">Homicide</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reportDescription">Description</label>
+          <textarea class="form-textarea" id="reportDescription" name="description" rows="4" placeholder="Describe what happened in detail..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reportDate">Date &amp; Time of Incident</label>
+          <input class="form-input" type="datetime-local" id="reportDate" name="date_of_incident" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <button class="btn btn-outline btn-sm gps-btn" type="button" id="gpsBtn">
+            &#128205; Use My GPS
+          </button>
+          <div class="coords-display" id="coordsDisplay"></div>
+          <input class="form-input mt-1" type="text" id="reportLocationName" name="location_name" placeholder="Location name (e.g. Kencom Bus Stop)">
+          <div id="report-map"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reportPriority">Priority</label>
+          <select class="form-select" id="reportPriority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox">
+            <input type="checkbox" name="is_anonymous" id="reportAnonymous">
+            <span>Submit anonymously (your identity will be hidden)</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Evidence (optional)</label>
+          <div class="file-upload-area" id="fileUploadArea">
+            <input type="file" id="evidenceFile" multiple accept="image/*,.pdf,.doc,.docx">
+            <div class="file-upload-label">&#128206; Tap to upload images or documents</div>
+          </div>
+          <div class="file-list" id="fileList"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block mt-2" type="submit">Submit Report</button>
+      </form>
+    </section>
+
+    <!-- ===================== TAB: MY REPORTS ===================== -->
+    <section class="tab-content" id="tab-mylist">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">My Reports</h2>
+
+      <div class="stats-grid" id="myStatsGrid">
+        <div class="stat-card">
+          <div class="stat-value" id="myTotalReports">-</div>
+          <div class="stat-label">Total Reports</div>
+        </div>
+        <div class="stat-card stat-pending">
+          <div class="stat-value" id="myPendingReports">-</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card stat-investigating">
+          <div class="stat-value" id="myInvestigatingReports">-</div>
+          <div class="stat-label">Investigating</div>
+        </div>
+        <div class="stat-card stat-resolved">
+          <div class="stat-value" id="myResolvedReports">-</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+      </div>
+
+      <div id="incidentList"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- ===================== TAB: TRACK CASE ===================== -->
+    <section class="tab-content" id="tab-track">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">Track a Case</h2>
+      <div class="case-search">
+        <input class="form-input" type="text" id="caseSearchInput" placeholder="Incident number (e.g. CRM-2026-0001)">
+        <button class="btn btn-primary" id="caseSearchBtn">Search</button>
+      </div>
+      <div id="caseDetail" class="hidden"></div>
+    </section>
+
+    <!-- ===================== TAB: PROFILE ===================== -->
+    <section class="tab-content" id="tab-profile">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div class="profile-role" id="profileRole">citizen</div>
+      </div>
+
+      <div class="card profile-section">
+        <h3>Edit Profile</h3>
+        <form id="profileForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="profileName">Full Name</label>
+            <input class="form-input" type="text" id="profileName" name="full_name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profileEmail">Email</label>
+            <input class="form-input" type="email" id="profileEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profilePhone">Phone</label>
+            <input class="form-input" type="tel" id="profilePhone" name="phone">
+          </div>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </form>
+      </div>
+
+      <div class="card profile-section mt-2">
+        <h3>Change Password</h3>
+        <form id="passwordForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="pwNew">New Password</label>
+            <input class="form-input" type="password" id="pwNew" name="new_password" placeholder="At least 6 characters" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pwConfirm">Confirm Password</label>
+            <input class="form-input" type="password" id="pwConfirm" name="confirm_password" placeholder="Repeat password" required>
+          </div>
+          <button class="btn btn-outline" type="submit">Change Password</button>
+        </form>
+      </div>
+
+      <div class="card profile-section mt-2">
+        <h3>Account Info</h3>
+        <div class="detail-grid">
+          <div class="detail-field">
+            <div class="detail-field-label">ID Number</div>
+            <div class="detail-field-value" id="profileIdNumber">-</div>
+          </div>
+          <div class="detail-field">
+            <div class="detail-field-label">Member Since</div>
+            <div class="detail-field-value" id="profileJoined">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: REPORTS ===================== -->
+    <section class="tab-content" id="tab-reports">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">My Incident Reports</h2>
+
+      <div class="reports-toolbar no-print">
+        <button class="btn btn-primary btn-sm" id="printReportsBtn">&#128424; Print Report</button>
+        <button class="btn btn-outline btn-sm" id="exportCsvBtn">&#128229; Export CSV</button>
+      </div>
+
+      <div id="reportsContainer">
+        <div class="loading-text">Loading reports...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Notifications Panel -->
+  <div class="notif-overlay" id="notifOverlay"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-panel-header">
+      <h2>Notifications</h2>
+      <div>
+        <button class="btn btn-sm btn-outline" id="markAllReadBtn" style="margin-right:8px">Mark All Read</button>
+        <button class="notif-close" id="notifClose">&times;</button>
+      </div>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
